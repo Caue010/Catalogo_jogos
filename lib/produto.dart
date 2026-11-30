@@ -8,7 +8,11 @@ class Produto {
     required this.preco,
     required this.quantidade,
     required this.icone,
-  });
+  }) {
+    if (nome.trim().isEmpty) {
+      throw ArgumentError.value(nome, 'nome', 'O nome do jogo é obrigatório');
+    }
+  }
 
   final String nome;
   final String descricao;
